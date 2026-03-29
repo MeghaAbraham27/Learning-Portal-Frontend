@@ -1,0 +1,31 @@
+body {
+  background-color: lch(71.75% 41.89 326.05);
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+/* Navbar */
+.navbar {
+  background: #1f2937;
+  display: flex;
+  padding: 15px;
+  gap: 20px;
+}
+
+.navbar a {
+  color: rgb(68, 0, 255);
+  text-decoration: none;
+  font-size: 18px;
+}
+
+.navbar a:hover {
+  color: #60a5fa;
+}
+
+/* Page Headings */
+.page-title {
+  font-size: 32px;
+  font-weight: bold;
+  margin: 40px;
+  color: #1f2937;
+}
