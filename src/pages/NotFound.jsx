@@ -48,7 +48,7 @@ export default function NotFound() {
             mb: 2
           }}
         >
-          Page Not Found
+          Page Not Found!!
         </Typography>
 
         <Typography
