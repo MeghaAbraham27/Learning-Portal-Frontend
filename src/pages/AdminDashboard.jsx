@@ -51,7 +51,14 @@ export default function AdminDashboard() {
           textAlign="center"
           mb={2}
         >
-          Admin Dashboard
+          Hey Admin 👋
+        </Typography>
+
+        <Typography
+          textAlign="center"
+          sx={{ color: "rgba(255,255,255,0.75)", mb: 6, fontSize: "24px" }}
+        >
+          Monitor users, manage access, and control the platform
         </Typography>
 
         <Grid container spacing={5} justifyContent="center" mt={"100px"}>

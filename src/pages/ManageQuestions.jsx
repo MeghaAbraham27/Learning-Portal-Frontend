@@ -6,7 +6,8 @@ import {
     Card,
     Grid,
     MenuItem,
-    IconButton
+    IconButton,
+    CircularProgress
 } from "@mui/material";
 
 import DeleteIcon from "@mui/icons-material/Delete";
@@ -28,6 +29,7 @@ export default function ManageQuestions() {
     const [examType, setExamType] = useState("");
 
     const [isValid, setIsValid] = useState(false);
+    const [isLoading, setIsLoading] = useState(false);
 
     const [questions, setQuestions] = useState([
         {
@@ -94,7 +96,7 @@ export default function ManageQuestions() {
         if (!id) return;
 
         const loadTest = async () => {
-
+            setIsLoading(true);
             const res = await fetch(`http://localhost:5000/api/test/mock-test/full/${id}`);
             const data = await res.json();
 
@@ -102,7 +104,6 @@ export default function ManageQuestions() {
             setDescription(data.test.description);
             setSubject(data.test.subject);
             setExamType(data.test.exam_type);
-
             const formatted = data.questions.map(q => ({
                 question_text: q.question_text,
                 explanation: q.explanation,
@@ -113,7 +114,7 @@ export default function ManageQuestions() {
             }));
 
             setQuestions(formatted);
-
+            setIsLoading(false);
         };
 
         loadTest();
@@ -181,6 +182,26 @@ export default function ManageQuestions() {
         navigate("/MockTestsTable");
 
     };
+
+    if (isLoading) {
+        return (
+            <Box
+                sx={{
+                    minHeight: "100vh",
+                    width: "100vw",
+                    overflow: "hidden",
+                    background: "radial-gradient(circle at top, #0f3c4c 0%, #081f29 70%)",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center"
+                }}
+            >
+                <Typography color="white" variant="h4">
+                    Loading Questions...
+                </Typography>
+            </Box>
+        );
+    }
 
     return (
 
